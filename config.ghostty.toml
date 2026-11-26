@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Rustty config in the style of the local Ghostty setup.
+# Copy to ~/.config/rustty/config.toml, or pass with: rustty -c config.ghostty.toml
+
+[font]
+# Ghostty uses IntoneMono Nerd Font Propo. JetBrains Mono Nerd Font is used
+# here because it is installed and has the same wide glyph coverage.
+family = "JetBrainsMono Nerd Font"
+size = 11.0
+line_height = 1.22
+# Separate style files cost about 8 MB; keep them off unless you need them.
+load_styles = false
+
+[appearance]
+theme = "ghostty-hyprstack"
+tab_bar = "never"
+padding = 10
+opacity = 0.78
+
+[cursor]
+style = "block"
+blink = true
+
+[terminal]
+scrollback = 1000
+copy_on_select = false
+close_on_exit = false
+osc52 = true
+
+[shell]
+program = "/usr/bin/fish"
+args = []
+
+[window]
+width = 1120
+height = 720
+
+# Same values as ~/.config/hyprstack/theme/ghostty.conf. They are already
+# part of the theme; kept here so the file can be used as a reference.
+[colors]
+background = "#0d1117"
+foreground = "#c9d1d9"
+cursor = "#58a6ff"
+selection_background = "#58a6ff"
+selection_foreground = "#101018"
+accent = "#58a6ff"
+black = "#484f58"
+red = "#ff7b72"
+green = "#3fb950"
+yellow = "#d29922"
+blue = "#58a6ff"
+magenta = "#bc8cff"
+cyan = "#39c5cf"
+white = "#b1bac4"
+bright_black = "#6e7681"
+bright_red = "#ffa198"
+bright_green = "#56d364"
+bright_yellow = "#e3b341"
+bright_blue = "#79c0ff"
+bright_magenta = "#d2a8ff"
+bright_cyan = "#56d4dd"
+bright_white = "#ffffff"
+
+# For the blue/lavender look from the screenshot, replace the theme above with:
+# theme = "ghostty-night"

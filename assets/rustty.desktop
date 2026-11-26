@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Rustty
+GenericName=Terminal Emulator
+Comment=A small, Ghostty-inspired terminal emulator for Linux
+Exec=rustty
+Icon=rustty
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=terminal;shell;rust;ghostty;
+StartupNotify=true
+StartupWMClass=rustty
