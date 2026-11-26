@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Rustty configuration
+# Location: ~/.config/rustty/config.toml
+# Reload with Ctrl+Shift+R or Menu -> Reload config
+
+[font]
+# Any installed font family. Nerd Font variants are recommended.
+# IntoneMono Nerd Font Propo is used in the Ghostty config; if it is not
+# installed, JetBrains Mono Nerd Font is a close substitute.
+family = "JetBrainsMono Nerd Font"
+size = 11.0
+# Multiplier for the terminal line height.
+line_height = 1.22
+# Load separate bold/italic font files. Disabled by default to save memory.
+load_styles = false
+
+[appearance]
+# Built-in themes: rustty, rustty-light, ghostty, ghostty-hyprstack,
+# ghostty-night, catppuccin-mocha, tokyo-night, dracula, nord,
+# gruvbox-dark, solarized-dark
+theme = "ghostty-hyprstack"
+# Tab strip: "never", "auto" (only with multiple tabs) or "always".
+tab_bar = "never"
+# Inner terminal padding in logical pixels.
+padding = 10
+# 1.0 = opaque. Values below 1.0 require a compositing window manager.
+opacity = 0.78
+
+[cursor]
+# block, beam or underline
+style = "block"
+blink = true
+
+[terminal]
+# Keep this modest to limit memory usage.
+scrollback = 1000
+copy_on_select = false
+close_on_exit = false
+# Allow applications to write to the clipboard with OSC 52.
+osc52 = true
+
+[shell]
+# Empty program = $SHELL (or /bin/sh).
+program = ""
+# Extra arguments passed to the shell. Example: ["--login"]
+args = []
+
+[window]
+width = 1120
+height = 720
+
+# Optional per-theme colour overrides. All values are #RRGGBB or #RRGGBBAA.
+# [colors]
+# background = "#0b0e14"
+# foreground = "#bfbdb6"
+# cursor = "#e6b450"
+# selection_background = "#273747"
+# accent = "#e6b450"
+# black = "#11151c"
+# red = "#f07178"
+# green = "#aad94c"
+# yellow = "#ffb454"
+# blue = "#59c2ff"
+# magenta = "#d2a6ff"
+# cyan = "#95e6cb"
+# white = "#c7c7c7"
+# bright_black = "#565b66"
+# bright_red = "#f88f95"
+# bright_green = "#c2d94c"
+# bright_yellow = "#ffcc66"
+# bright_blue = "#73d0ff"
+# bright_magenta = "#dabaff"
+# bright_cyan = "#b8e6d9"
+# bright_white = "#ffffff"
