@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Rustty — a fast, GPU-accelerated terminal emulator for Linux, inspired by Ghostty"
 license = "GPL-3.0-only"
-repository = "https://github.com/rustty/rustty"
+repository = "https://github.com/MInA333-arch/rustty"
 default-run = "rustty"
 
 [dependencies]
