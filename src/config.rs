@@ -373,7 +373,8 @@ mod tests {
         assert_eq!(config.appearance.theme, "ghostty-hyprstack");
         assert_eq!(config.appearance.tab_bar, TabBarMode::Never);
         assert_eq!(config.appearance.opacity, 0.78);
-        assert_eq!(config.font.size, 11.0);
+        assert_eq!(config.font.family, "JetBrainsMono Nerd Font Propo");
+        assert_eq!(config.font.size, 14.0);
         assert!(!config.font.load_styles);
         assert_eq!(config.colors.foreground.as_deref(), Some("#c9d1d9"));
     }

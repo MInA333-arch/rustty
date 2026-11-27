@@ -112,8 +112,8 @@ Fish 4 и новее сами отправляют метки приглашен
 
 ```toml
 [font]
-family = "JetBrainsMono Nerd Font"
-size = 11.0
+family = "JetBrainsMono Nerd Font Propo"
+size = 14.0
 load_styles = false
 
 [appearance]

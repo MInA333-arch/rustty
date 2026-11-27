@@ -5,10 +5,10 @@
 
 [font]
 # Any installed font family. Nerd Font variants are recommended.
-# IntoneMono Nerd Font Propo is used in the Ghostty config; if it is not
-# installed, JetBrains Mono Nerd Font is a close substitute.
-family = "JetBrainsMono Nerd Font"
-size = 11.0
+# Ghostty asks for IntoneMono Nerd Font Propo; when it is not installed,
+# JetBrainsMono Nerd Font Propo keeps the same proportional Nerd Font style.
+family = "JetBrainsMono Nerd Font Propo"
+size = 14.0
 # Multiplier for the terminal line height.
 line_height = 1.22
 # Load separate bold/italic font files. Disabled by default to save memory.

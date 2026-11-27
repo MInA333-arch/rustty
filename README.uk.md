@@ -119,8 +119,8 @@ OSC 133. Докладніше — у [`docs/ghostty-compat.md`](docs/ghostty-com
 
 ```toml
 [font]
-family = "JetBrainsMono Nerd Font"
-size = 11.0
+family = "JetBrainsMono Nerd Font Propo"
+size = 14.0
 load_styles = false
 
 [appearance]

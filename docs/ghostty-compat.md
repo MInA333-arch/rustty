@@ -33,8 +33,8 @@ Rustty відповідає на запити OSC 10/11/12 кольорами а
 
 | Ghostty | Rustty | Примітка |
 | --- | --- | --- |
-| `font-family = IntoneMono Nerd Font Propo` | `font.family` | Якщо шрифт не встановлено, лишається JetBrains Mono Nerd Font. |
-| `font-size = 11` | `font.size = 11.0` | Менший розмір економить місце й памʼять атласу. |
+| `font-family = IntoneMono Nerd Font Propo` | `font.family = "JetBrainsMono Nerd Font Propo"` | IntoneMono не встановлено, тому Ghostty фактично використовує Noto Sans Mono. |
+| `font-size = 11` | `font.size = 14.0` | Комфортніший розмір; менший економить памʼять атласу. |
 | `window-padding-x = 10` | `appearance.padding = 10` | Однакові відступи по всіх сторонах. |
 | `window-padding-y = 10` | `appearance.padding = 10` | Rustty має один спільний параметр. |
 | `background-opacity = 0.78` | `appearance.opacity = 0.78` | Потрібен композитор (Wayland/Hyprland або X11 з compositing). |

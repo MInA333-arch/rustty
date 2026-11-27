@@ -29,8 +29,8 @@ screenshot. Switch to it with `theme = "ghostty-night"`.
 
 | Ghostty | Rustty | Note |
 | --- | --- | --- |
-| `font-family = IntoneMono Nerd Font Propo` | `font.family` | If unavailable, JetBrains Mono Nerd Font remains the substitute. |
-| `font-size = 11` | `font.size = 11.0` | Smaller text saves space and atlas memory. |
+| `font-family = IntoneMono Nerd Font Propo` | `font.family = "JetBrainsMono Nerd Font Propo"` | IntoneMono is not installed, so Ghostty actually falls back to Noto Sans Mono. |
+| `font-size = 11` | `font.size = 14.0` | More comfortable size; smaller text saves atlas memory. |
 | `window-padding-x = 10` | `appearance.padding = 10` | One shared padding value. |
 | `window-padding-y = 10` | `appearance.padding = 10` | Same value in Rustty. |
 | `background-opacity = 0.78` | `appearance.opacity = 0.78` | Requires a compositor (Wayland/Hyprland or X11 with compositing). |

@@ -29,8 +29,8 @@ Rustty не читает `~/.config/ghostty/config` напрямую. Свой �
 
 | Ghostty | Rustty | Примечание |
 | --- | --- | --- |
-| `font-family = IntoneMono Nerd Font Propo` | `font.family` | Если шрифт не установлен, остаётся JetBrains Mono Nerd Font. |
-| `font-size = 11` | `font.size = 11.0` | Меньший текст экономит место и память атласа. |
+| `font-family = IntoneMono Nerd Font Propo` | `font.family = "JetBrainsMono Nerd Font Propo"` | IntoneMono не установлен, поэтому Ghostty фактически использует Noto Sans Mono. |
+| `font-size = 11` | `font.size = 14.0` | Более комфортный размер; меньший экономит память атласа. |
 | `window-padding-x = 10` | `appearance.padding = 10` | Один общий параметр отступов. |
 | `window-padding-y = 10` | `appearance.padding = 10` | То же значение в Rustty. |
 | `background-opacity = 0.78` | `appearance.opacity = 0.78` | Нужен композитор (Wayland/Hyprland или X11 с compositing). |

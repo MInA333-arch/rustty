@@ -3,10 +3,11 @@
 # Copy to ~/.config/rustty/config.toml, or pass with: rustty -c config.ghostty.toml
 
 [font]
-# Ghostty uses IntoneMono Nerd Font Propo. JetBrains Mono Nerd Font is used
-# here because it is installed and has the same wide glyph coverage.
-family = "JetBrainsMono Nerd Font"
-size = 11.0
+# Ghostty asks for IntoneMono Nerd Font Propo, but it is not installed here,
+# so fontconfig falls back to Noto Sans Mono. JetBrainsMono Nerd Font Propo is
+# installed and keeps the same proportional Nerd Font style with real glyphs.
+family = "JetBrainsMono Nerd Font Propo"
+size = 14.0
 line_height = 1.22
 # Separate style files cost about 8 MB; keep them off unless you need them.
 load_styles = false
