@@ -580,6 +580,7 @@ mod tests {
     use alacritty_terminal::event::VoidListener;
     use alacritty_terminal::grid::Dimensions;
     use alacritty_terminal::term::Config as TermConfig;
+    use alacritty_terminal::vte::ansi::{NamedColor, Rgb};
 
     struct TestSize;
 
@@ -660,5 +661,44 @@ mod tests {
     fn prompt_offsets_center_prompts_in_viewport() {
         let offsets = prompt_offsets(&[-20, -4, 23], 24, 1000);
         assert_eq!(offsets, vec![32, 16, 0]);
+    }
+
+    #[derive(Clone)]
+    struct EventCollector(Arc<Mutex<Vec<Event>>>);
+
+    impl EventListener for EventCollector {
+        fn send_event(&self, event: Event) {
+            self.0.lock().unwrap().push(event);
+        }
+    }
+
+    #[test]
+    fn osc11_query_uses_named_background_index() {
+        let mut state = State::default();
+        let events = Arc::new(Mutex::new(Vec::new()));
+        let mut term = Term::new(
+            TermConfig::default(),
+            &TestSize,
+            EventCollector(events.clone()),
+        );
+        let shell = Arc::new(Mutex::new(ShellState::default()));
+
+        feed_output(&mut state, &mut term, &shell, b"\x1b]11;?\x07");
+
+        let events = events.lock().unwrap();
+        let (index, formatter) = events
+            .iter()
+            .find_map(|event| match event {
+                Event::ColorRequest(index, formatter) => Some((*index, formatter.clone())),
+                _ => None,
+            })
+            .expect("OSC 11 query emits a color request");
+        assert_eq!(index, NamedColor::Background as usize);
+        let response = formatter(Rgb {
+            r: 0x0b,
+            g: 0x0e,
+            b: 0x14,
+        });
+        assert_eq!(response, "\x1b]11;rgb:0b0b/0e0e/1414\x07");
     }
 }

@@ -680,7 +680,7 @@ impl RusttyApp {
                     }
                 }
                 TermEvent::ColorRequest(index, formatter) => {
-                    let color = self.theme.indexed(index.min(255) as u8);
+                    let color = self.theme.color_index(index);
                     let response = formatter(Rgb {
                         r: color.r(),
                         g: color.g(),

@@ -325,6 +325,37 @@ impl Theme {
         }
     }
 
+    /// Resolve a color index from an OSC query.
+    ///
+    /// VTE uses `NamedColor` values starting at 256 for OSC 10/11/12. Reading
+    /// them as 8-bit palette entries makes Rustty report a bright background,
+    /// which is why apps can pick a light theme inside a dark terminal.
+    pub fn color_index(&self, index: usize) -> Color32 {
+        if index <= u8::MAX as usize {
+            return self.indexed(index as u8);
+        }
+
+        const NAMED: &[NamedColor] = &[
+            NamedColor::Foreground,
+            NamedColor::Background,
+            NamedColor::Cursor,
+            NamedColor::DimBlack,
+            NamedColor::DimRed,
+            NamedColor::DimGreen,
+            NamedColor::DimYellow,
+            NamedColor::DimBlue,
+            NamedColor::DimMagenta,
+            NamedColor::DimCyan,
+            NamedColor::DimWhite,
+            NamedColor::BrightForeground,
+            NamedColor::DimForeground,
+        ];
+        let Some(named) = NAMED.iter().copied().find(|color| *color as usize == index) else {
+            return self.foreground;
+        };
+        self.named(named)
+    }
+
     fn named(&self, named: NamedColor) -> Color32 {
         match named {
             NamedColor::Foreground => self.foreground,
@@ -461,5 +492,24 @@ mod tests {
         assert!(warning.is_none());
         assert_eq!(theme.background, parse_color("#0e1b2e").unwrap());
         assert_eq!(theme.foreground, parse_color("#ccbee2").unwrap());
+    }
+
+    #[test]
+    fn osc_color_indices_resolve_named_colors() {
+        let (theme, _) = Theme::from_config(&Config::default());
+        assert_eq!(
+            theme.color_index(NamedColor::Foreground as usize),
+            theme.foreground
+        );
+        assert_eq!(
+            theme.color_index(NamedColor::Background as usize),
+            theme.background
+        );
+        assert_eq!(theme.color_index(NamedColor::Cursor as usize), theme.cursor);
+        assert_eq!(
+            theme.color_index(NamedColor::BrightWhite as usize),
+            theme.ansi[15]
+        );
+        assert_eq!(theme.color_index(255), theme.indexed(255));
     }
 }
