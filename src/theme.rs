@@ -409,6 +409,11 @@ fn normalize(value: &str) -> String {
 
 pub fn parse_color(value: &str) -> Option<Color32> {
     let value = value.trim().trim_start_matches('#');
+    // The byte slices below assume one byte per hex digit. Non-ASCII input
+    // could otherwise cut through a multibyte character and panic.
+    if !value.is_ascii() {
+        return None;
+    }
     match value.len() {
         6 => {
             let r = u8::from_str_radix(&value[0..2], 16).ok()?;
@@ -458,6 +463,7 @@ mod tests {
         let rgba = parse_color("#0b0e1480").expect("rgba parses");
         assert_eq!(rgba.a(), 128);
         assert!(parse_color("nope").is_none());
+        assert!(parse_color("#aébcdef").is_none());
     }
 
     #[test]

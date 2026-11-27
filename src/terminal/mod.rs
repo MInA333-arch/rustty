@@ -365,6 +365,9 @@ impl Session {
         let cell = &term.grid()[point];
 
         if let Some(link) = cell.hyperlink() {
+            if !is_safe_uri(link.uri()) {
+                return None;
+            }
             let uri = link.uri().to_owned();
             let mut start = col;
             let mut end = col;
@@ -545,6 +548,9 @@ impl Session {
     }
 
     pub fn cwd(&self) -> Option<PathBuf> {
+        if self.exited {
+            return None;
+        }
         std::fs::read_link(format!("/proc/{}/cwd", self.pid)).ok()
     }
 
@@ -631,10 +637,11 @@ impl Session {
 
 impl Drop for Session {
     fn drop(&mut self) {
+        // Stop the reader thread. Dropping its Pty closes the master side, and
+        // the kernel hangs up the child's session. Sending SIGHUP to `-pid`
+        // here could signal an unrelated process group if the PID was reused
+        // after the child exited.
         let _ = self.sender.send(Msg::Shutdown);
-        unsafe {
-            libc::kill(-(self.pid as i32), libc::SIGHUP);
-        }
     }
 }
 
@@ -657,11 +664,23 @@ fn row_text(term: &Term<EventProxy>, line: Line) -> String {
     text
 }
 
+/// Only open schemes that cannot directly launch local programs or files.
+pub(crate) fn is_safe_uri(uri: &str) -> bool {
+    let uri = uri.trim();
+    if uri.is_empty() || uri.chars().any(|c| c.is_control() || c.is_whitespace()) {
+        return false;
+    }
+    let lower = uri.to_ascii_lowercase();
+    const PREFIXES: [&str; 3] = ["http://", "https://", "mailto:"];
+    PREFIXES
+        .iter()
+        .any(|prefix| lower.starts_with(prefix) && lower.len() > prefix.len())
+}
+
 fn find_url(text: &str) -> Option<(usize, usize, String)> {
     static URL_RE: OnceLock<Regex> = OnceLock::new();
     let regex = URL_RE.get_or_init(|| {
-        Regex::new(r#"(?i)(?:https?://|ftp://|file://|mailto:|ssh://|git://)[^\s<>"'`]+"#)
-            .expect("valid URL regex")
+        Regex::new(r#"(?i)(?:https?://|mailto:)[^\s<>"'`]+"#).expect("valid URL regex")
     });
 
     let found = regex.find(text)?;
@@ -686,4 +705,29 @@ fn find_url(text: &str) -> Option<(usize, usize, String)> {
     let start_col = text[..start].chars().count();
     let end_col = start_col + text[start..end].chars().count().saturating_sub(1);
     Some((start_col, end_col, uri))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{find_url, is_safe_uri};
+
+    #[test]
+    fn only_safe_schemes_are_opened() {
+        assert!(is_safe_uri("https://example.com/a"));
+        assert!(is_safe_uri("HTTP://example.com"));
+        assert!(is_safe_uri("mailto:user@example.com"));
+        assert!(!is_safe_uri("file:///etc/passwd"));
+        assert!(!is_safe_uri("ssh://host"));
+        assert!(!is_safe_uri("javascript:alert(1)"));
+        assert!(!is_safe_uri("https://example.com/a\nb"));
+        assert!(!is_safe_uri("http://"));
+    }
+
+    #[test]
+    fn url_detection_ignores_local_schemes() {
+        assert_eq!(
+            find_url("see file:///etc/passwd and https://example.com/x").map(|link| link.2),
+            Some("https://example.com/x".to_owned())
+        );
+    }
 }

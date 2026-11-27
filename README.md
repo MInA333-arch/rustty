@@ -16,7 +16,8 @@ modern terminal features, while keeping memory usage moderate.
 - Tabs and recursive splits (left/right, up/down) with draggable dividers.
 - 256 colors, true color, Unicode, bold/italic styles and limited font fallback.
 - Scrollback search, mouse selection, copy/paste and OSC 52.
-- Hyperlinks (Ctrl+Click), OSC titles and bell notifications.
+- Hyperlinks (Ctrl+Click) open only http/https/mailto; local schemes are ignored.
+- OSC titles and bell notifications.
 - OSC 10/11/12 color queries answer with the active theme, so TUI apps pick the
   matching light or dark palette (for example, OpenCode stays dark).
 - Shell integration via OSC 133: bar cursor at the prompt and prompt jumping

@@ -31,6 +31,8 @@ use polling::{Event as PollingEvent, Events, PollMode, Poller};
 const READ_BUFFER_SIZE: usize = 0x1_0000;
 const MAX_LOCKED_READ: usize = u16::MAX as usize;
 const MAX_PROMPTS: usize = 4096;
+/// An unterminated OSC must not be able to grow without bound.
+const MAX_OSC_BYTES: usize = 64 * 1024;
 
 // `alacritty_terminal` keeps these `pub(crate)`, but its PTY registers the
 // poll keys below (Linux uses 0 for the PTY and 1 for the child watcher).
@@ -423,7 +425,13 @@ fn feed_output<U: EventListener>(
                     offset += new_bytes;
                 }
                 None => {
-                    state.pending_osc = combined;
+                    // Keep split escape sequences working, but never let a
+                    // malicious unterminated OSC exhaust memory.
+                    state.pending_osc = if combined.len() > MAX_OSC_BYTES {
+                        Vec::new()
+                    } else {
+                        combined
+                    };
                     state.parser.advance(terminal, &bytes[offset..]);
                     return;
                 }
@@ -451,8 +459,13 @@ fn feed_output<U: EventListener>(
                 offset = start + 2 + end + skip;
             }
             None => {
-                state.pending_osc.extend_from_slice(&bytes[start..]);
-                state.parser.advance(terminal, &bytes[start..]);
+                let tail = &bytes[start..];
+                state.pending_osc = if tail.len() > MAX_OSC_BYTES {
+                    Vec::new()
+                } else {
+                    tail.to_vec()
+                };
+                state.parser.advance(terminal, tail);
                 return;
             }
         }
@@ -628,6 +641,19 @@ mod tests {
         let shell = lock_shell(&shell);
         assert_eq!(shell.prompts, vec![0]);
         assert!(shell.at_prompt);
+    }
+
+    #[test]
+    fn unterminated_osc_cannot_grow_without_bound() {
+        let mut state = State::default();
+        let mut term = Term::new(TermConfig::default(), &TestSize, VoidListener);
+        let shell = Arc::new(Mutex::new(ShellState::default()));
+        let mut bytes = b"\x1b]".to_vec();
+        bytes.extend_from_slice(&vec![b'a'; MAX_OSC_BYTES + 1]);
+
+        feed_output(&mut state, &mut term, &shell, &bytes);
+
+        assert!(state.pending_osc.is_empty());
     }
 
     #[test]

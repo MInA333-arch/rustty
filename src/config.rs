@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::fs;
+use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
@@ -270,8 +271,21 @@ impl Config {
                 fs::create_dir_all(parent)
                     .with_context(|| format!("creating config directory {}", parent.display()))?;
             }
-            fs::write(&path, DEFAULT_CONFIG)
-                .with_context(|| format!("writing default config {}", path.display()))?;
+            match fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&path)
+            {
+                Ok(mut file) => file
+                    .write_all(DEFAULT_CONFIG.as_bytes())
+                    .with_context(|| format!("writing default config {}", path.display()))?,
+                // A file appeared after the check above; use the existing one.
+                Err(err) if err.kind() == io::ErrorKind::AlreadyExists => {}
+                Err(err) => {
+                    return Err(err)
+                        .with_context(|| format!("creating default config {}", path.display()))
+                }
+            }
         }
 
         let text = fs::read_to_string(&path)
@@ -392,5 +406,24 @@ mod tests {
         assert_eq!(config.terminal.scrollback, 1_000);
 
         fs::remove_file(&path).expect("cleanup succeeds");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn load_does_not_create_through_symlink() {
+        use std::os::unix::fs::symlink;
+
+        let dir =
+            std::env::temp_dir().join(format!("rustty-config-link-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).expect("temp dir created");
+        let config = dir.join("config.toml");
+        let target = dir.join("target.toml");
+        symlink(&target, &config).expect("symlink created");
+
+        assert!(Config::load(Some(&config)).is_err());
+        assert!(!target.exists());
+
+        fs::remove_dir_all(&dir).expect("cleanup succeeds");
     }
 }

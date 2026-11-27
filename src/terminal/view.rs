@@ -635,14 +635,12 @@ fn render_grid(
             } else if flags
                 .intersects(Flags::UNDERCURL | Flags::DOTTED_UNDERLINE | Flags::DASHED_UNDERLINE)
             {
-                let mut x = x + 1.0;
-                while x < x + cell_w * width - 1.0 {
+                for x in dash_positions(x + 1.0, x + cell_w * width - 1.0) {
                     painter.rect_filled(
                         Rect::from_min_size(Pos2::new(x, line_y), Vec2::new(2.0, 1.0)),
                         CornerRadius::ZERO,
                         underline_color,
                     );
-                    x += 4.0;
                 }
             } else {
                 painter.rect_filled(line_rect, CornerRadius::ZERO, underline_color);
@@ -737,6 +735,17 @@ fn blink_on(now: f64) -> bool {
     (now * 1.6).fract() < 0.55
 }
 
+/// X positions for a dotted, dashed or curly underline inside one cell.
+fn dash_positions(start: f32, end: f32) -> Vec<f32> {
+    let mut positions = Vec::new();
+    let mut x = start;
+    while x < end {
+        positions.push(x);
+        x += 4.0;
+    }
+    positions
+}
+
 fn cell_at(
     pos: Pos2,
     inner: Rect,
@@ -769,4 +778,16 @@ fn cell_at_clamped(
     let col = ((x - inner.left()) / cell_w).floor().max(0.0) as usize;
     let row = ((y - inner.top()) / cell_h).floor().max(0.0) as usize;
     (row.min(rows - 1), col.min(columns - 1))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::dash_positions;
+
+    #[test]
+    fn dash_positions_are_bounded() {
+        assert_eq!(dash_positions(1.0, 10.0), vec![1.0, 5.0, 9.0]);
+        assert!(dash_positions(1.0, 1.0).is_empty());
+        assert!(dash_positions(1.0, 0.0).is_empty());
+    }
 }

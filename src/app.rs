@@ -15,7 +15,7 @@ use eframe::egui::{
 use crate::config::{Config, TabBarMode};
 use crate::fonts::{apply_ui_style, TerminalFonts};
 use crate::terminal::view::{show_terminal, ViewAction, ViewContext, ViewState};
-use crate::terminal::{Session, SessionOptions, TerminalEvent, TerminalSize};
+use crate::terminal::{is_safe_uri, Session, SessionOptions, TerminalEvent, TerminalSize};
 use crate::theme::Theme;
 
 const MAX_EVENTS_PER_FRAME: usize = 256;
@@ -1066,7 +1066,10 @@ impl RusttyApp {
                 }
                 Action::Quit => ctx.send_viewport_cmd(ViewportCommand::Close),
                 Action::OpenUrl(uri) => {
-                    if let Err(err) = open::that(&uri) {
+                    let uri = uri.trim();
+                    if !is_safe_uri(uri) {
+                        self.push_toast("Blocked unsafe link scheme", 4.0);
+                    } else if let Err(err) = open::that(uri) {
                         self.push_toast(format!("Could not open link: {err}"), 4.0);
                     }
                 }
