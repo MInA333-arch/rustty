@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::path::PathBuf;
-use std::sync::mpsc::{Receiver, Sender};
-use std::time::Instant;
+use std::process::Command;
+use std::sync::mpsc::{self, Receiver, Sender};
+use std::thread;
+use std::time::{Duration, Instant};
 
 use alacritty_terminal::event::{Event as TermEvent, WindowSize};
 use alacritty_terminal::vte::ansi::Rgb;
@@ -1970,8 +1972,34 @@ fn find_path(node: &PaneNode, id: u64, path: &mut Vec<bool>) -> bool {
 }
 
 fn read_clipboard() -> Option<String> {
-    let mut clipboard = arboard::Clipboard::new().ok()?;
-    clipboard.get_text().ok().filter(|text| !text.is_empty())
+    // arboard's Wayland backend can block forever while waiting for the
+    // clipboard owner. `wl-paste` is available on Hyprland and returns
+    // promptly; bound it with `timeout` so a stuck owner cannot freeze the UI.
+    if std::env::var_os("WAYLAND_DISPLAY").is_some() {
+        if let Ok(output) = Command::new("timeout")
+            .args(["1", "wl-paste", "--type", "text"])
+            .output()
+        {
+            if output.status.success() {
+                let text = String::from_utf8_lossy(&output.stdout).into_owned();
+                if !text.is_empty() {
+                    return Some(text);
+                }
+            }
+        }
+    }
+
+    // Fallback for X11 and systems without wl-clipboard. Never do the
+    // potentially blocking read on the UI thread.
+    let (sender, receiver) = mpsc::channel();
+    thread::spawn(move || {
+        let result = arboard::Clipboard::new().and_then(|mut clipboard| clipboard.get_text());
+        let _ = sender.send(result);
+    });
+    match receiver.recv_timeout(Duration::from_millis(750)) {
+        Ok(Ok(text)) if !text.is_empty() => Some(text),
+        _ => None,
+    }
 }
 
 fn truncate(text: &str, max: usize) -> String {
