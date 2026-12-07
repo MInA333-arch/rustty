@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Rustty
 
@@ -25,7 +25,7 @@ modern terminal features, while keeping memory usage moderate.
 - Built-in themes, config reload, command palette and settings dialog.
 - Optional window transparency, fullscreen mode and CLI
   `-e`/`-w`/`-c`/`-T`/`--theme`.
-- Licensed under **GPL-3.0-only**.
+- Licensed under **MIT**.
 
 ## Installation
 
@@ -181,7 +181,7 @@ Structure:
 ## License
 
 Rustty is free software under the
-[GNU General Public License v3.0 only](LICENSE).
+[MIT License](LICENSE).
 
 Dependencies keep their own licenses; use `cargo license` if installed to list
 them.

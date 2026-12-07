@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: MIT
 # Rustty config in the style of the local Ghostty setup.
 # Copy to ~/.config/rustty/config.toml, or pass with: rustty -c config.ghostty.toml
 

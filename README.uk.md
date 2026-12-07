@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # Rustty
 
@@ -30,7 +30,7 @@
   між промптами (fish 4+ і сумісні оболонки).
 - Прозорість вікна (за бажанням), повноекранний режим і CLI
   `-e`/`-w`/`-c`/`-T`/`--theme`.
-- Ліцензія **GPL-3.0-only**.
+- Ліцензія **MIT**.
 
 ## Встановлення
 
@@ -191,7 +191,7 @@ cargo build --release
 ## Ліцензія
 
 Rustty — вільне програмне забезпечення під ліцензією
-[GNU General Public License v3.0 only](LICENSE).
+[MIT License](LICENSE).
 
 Залежності зберігають свої ліцензії; перелік можна переглянути через
 `cargo license` (якщо встановлено).

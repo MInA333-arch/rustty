@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: MIT
 
 use alacritty_terminal::grid::Dimensions;
 use alacritty_terminal::index::Side;

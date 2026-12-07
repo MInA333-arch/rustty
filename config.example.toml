@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: MIT
 # Rustty configuration
 # Location: ~/.config/rustty/config.toml
 # Reload with Ctrl+Shift+R or Menu -> Reload config

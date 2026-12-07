@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: MIT
 
 use std::path::PathBuf;
 use std::process::Command;
@@ -1886,10 +1886,7 @@ impl RusttyApp {
                      • Nine built-in themes and hot config reload",
                 );
                 ui.add_space(10.0);
-                ui.label(
-                    RichText::new("Free software licensed under GNU GPL v3.0 only.")
-                        .color(theme.ui_muted),
-                );
+                ui.label(RichText::new("Free software licensed under MIT.").color(theme.ui_muted));
                 ui.add_space(6.0);
                 if ui.button("Close").clicked() {
                     close = true;

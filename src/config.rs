@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: MIT
 
 use std::fs;
 use std::io::{self, Write};
@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 
 /// Default configuration file. Kept as a string so the written file is
 /// self-documenting instead of a bare TOML dump.
-pub const DEFAULT_CONFIG: &str = r##"# SPDX-License-Identifier: GPL-3.0-only
+pub const DEFAULT_CONFIG: &str = r##"# SPDX-License-Identifier: MIT
 # Rustty configuration
 # Location: ~/.config/rustty/config.toml
 # Reload from the menu: Menu -> Reload config
