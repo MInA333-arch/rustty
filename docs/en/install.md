@@ -115,6 +115,30 @@ sudo -E env PREFIX=/usr/local ./install.sh
 /usr/local/bin/rustty --version
 ```
 
+### Gentoo (Portage)
+
+The repository can be used directly as a small Portage overlay. Point Portage at
+your checkout:
+
+```sh
+mkdir -p /etc/portage/repos.conf
+cat > /etc/portage/repos.conf/rustty.conf <<'EOF'
+[rustty]
+location = /path/to/rustty
+auto-sync = no
+EOF
+emerge --sync rustty
+emerge -av x11-terms/rustty
+```
+
+For the live `main` branch, use the `9999` ebuild:
+
+```sh
+emerge -av "=x11-terms/rustty-9999"
+```
+
+Details are in [`GENTOO.md`](../../GENTOO.md).
+
 ## 6. First run and configuration
 
 ```sh

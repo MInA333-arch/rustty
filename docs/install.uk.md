@@ -115,6 +115,30 @@ sudo -E env PREFIX=/usr/local ./install.sh
 /usr/local/bin/rustty --version
 ```
 
+### Gentoo (Portage)
+
+Репозиторій можна використовувати безпосередньо як невеликий оверлей Portage.
+Вкажіть Portage шлях до клону репозиторію:
+
+```sh
+mkdir -p /etc/portage/repos.conf
+cat > /etc/portage/repos.conf/rustty.conf <<'EOF'
+[rustty]
+location = /path/to/rustty
+auto-sync = no
+EOF
+emerge --sync rustty
+emerge -av x11-terms/rustty
+```
+
+Для живої гілки `main` використовуйте ebuild `9999`:
+
+```sh
+emerge -av "=x11-terms/rustty-9999"
+```
+
+Детальніше — у [`GENTOO.md`](../../GENTOO.md).
+
 ## 6. Перший запуск і конфігурація
 
 ```sh

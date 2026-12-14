@@ -50,6 +50,10 @@
 PREFIX=/usr/local sudo -E ./install.sh
 ```
 
+У Gentoo цей репозиторій можна використовувати безпосередньо як оверлей
+Portage. Релізний та live-ebuild містяться в `x11-terms/rustty`; налаштування
+`repos.conf` і команди `emerge` описані в [`GENTOO.md`](GENTOO.md).
+
 Ручна збірка:
 
 ```sh

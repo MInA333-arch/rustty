@@ -45,6 +45,10 @@ and documentation into `~/.local/share`. To install elsewhere:
 PREFIX=/usr/local sudo -E ./install.sh
 ```
 
+On Gentoo, this repository can be used directly as a Portage overlay. Stable
+and live ebuilds live in `x11-terms/rustty`; see [`GENTOO.md`](GENTOO.md) for the
+`repos.conf` setup and `emerge` commands.
+
 Manual build:
 
 ```sh

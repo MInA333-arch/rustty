@@ -47,6 +47,10 @@
 PREFIX=/usr/local sudo -E ./install.sh
 ```
 
+В Gentoo этот репозиторий можно использовать напрямую как оверлей Portage.
+Релизный и live-ebuild находятся в `x11-terms/rustty`; настройка `repos.conf` и
+команды `emerge` описаны в [`GENTOO.md`](GENTOO.md).
+
 Ручная сборка:
 
 ```sh
