@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pkgmetadata>
+	<maintainer type="person">
+		<email>andrewpro696@gmail.com</email>
+		<name>MInA333-arch</name>
+	</maintainer>
+	<longdescription>
+		Rustty is a small GPU-accelerated terminal emulator for Linux inspired by
+		Ghostty. It uses eframe/egui for rendering and alacritty_terminal for the
+		PTY/VTE layer.
+	</longdescription>
+</pkgmetadata>
